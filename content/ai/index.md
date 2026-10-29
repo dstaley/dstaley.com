@@ -1,7 +1,7 @@
 ---
 title: "AI Statement"
 template: "ai.html"
-date: 2026-08-23T00:00:00-05:00
+date: 2026-10-29T00:00:00-05:00
 
 extra:
   has_opengraph: true
@@ -15,11 +15,11 @@ It is my belief that when you write with AI, particularly in interpersonal commu
 
 ## Code
 
-I do leverage AI coding tools in my software development workflow. However, I have two guiding principles:
+I leverage AI coding tools in my software development workflow, with two guiding principles:
 
-1. I do not "vibe code" software that I intend other people to use.
+1. I care deeply about, and put a lot of care into, software that I intend other people to use.
 
-   While I have found some success with using AI to generate useful scripts and small programs in my work and personal software development where I don't fully review the generated code, I do not feel comfortable associating said code with my name. I know it seems that it's increasingly popular to say you haven't read the code, but I still do. All of it.
+   Writing software that you intend other people to use comes with a responsibility to those users, who trust that you're providing software to make their lives better, not worse. I would not feel comfortable associating AI-generated code that I do not personally understand, but expect others to be subjected to, with my name. That being said, I do use AI to generate lots of code that I don't review for projects where I am the only intended user. A helpful analogy is that I'm totally willing to cook lots of bad meals for myself, but would be mortified to serve something I haven't personally tasted to a guest.
 
 1. Surfaces like code comments, documentation, commit messages, and PR descriptions follow my written content policy.
 
