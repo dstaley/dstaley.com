@@ -1,7 +1,7 @@
 ---
-title: 'Restoring Genius Functionality on iPod'
-description: "And how you too can resurrect a feature Apple decided to stop supporting a decade ago"
-date: 2027-01-01T12:30:00-06:00
+title: 'Using Genius with Modern Music on iPod'
+description: "And with this documentation and a sprinkle of machine learning, you can do it too!"
+date: 2026-12-27T12:30:00-06:00
 
 extra:
   has_opengraph: true
@@ -9,11 +9,11 @@ extra:
 
 _If you’re just interested in the documentation, you can jump to that [here](#genius-documentation)._
 
-In September 2008, Apple introduced iTunes 8, which had a new feature called Genius. Steve Jobs described it as a way to “automatically make playlists from songs in your music library that go great together”. When explaining how it works, he simply stated that Apple had “Genius algorithms” in the iTunes Cloud that would, once a week, deliver “Genius results” tailored to your library. At the same event, Steve introduced the revised iPod classic along with the fourth-generation iPod nano, both of which supported Genius directly on the device. Genius was supposed to be an ever-evolving set of algorithms based on the library data of millions of iTunes users, always being updated. 
+In September 2008, Apple introduced iTunes 8, which had a new feature called Genius. Steve Jobs described it as a way to “automatically make playlists from songs in your music library that go great together”. When explaining how it works, he shared that Apple had “Genius algorithms” in the iTunes Cloud that would, once a week, deliver “Genius results” tailored to your library. At the same event, Steve introduced the revised iPod classic along with the fourth-generation iPod nano, both of which supported building Genius playlists directly on the device. Genius was billed as an ever-improving set of algorithms based on the library data of millions of iTunes users, always being updated as new music was released. And this was true for a little over seven years!
 
 However, about a decade ago, those Genius algorithms in the iTunes Cloud stopped being updated with modern music. While you can still make playlists from pre-2015 music in iTunes and transfer those to an iPod, there wasn’t a way to build Genius playlists from newer music.
 
-One thing that always bothered me about Genius was that the data to build playlists had to be somewhere on the iPod given that you could make playlists from arbitrary songs without being connected to a computer. If we could figure out where that data was, how it was stored, and how the iPod used it to build new playlists, we could theoretically revive the Genius functionality on iPod.
+One thing that always bothered me about Genius was that the data to build those playlists had to be *somewhere* on the iPod given that you could make playlists from arbitrary songs without being connected to a computer. If we could figure out where that data was, how it was stored, and how the iPod used it to build new playlists, we could theoretically revive the Genius functionality on iPod.
 
 And that’s exactly what I did.
 
@@ -21,11 +21,11 @@ And that’s exactly what I did.
 
 In this photo, you can see that the Genius playlist was generated using “Float” by Janelle Monáe (released in 2023), and features songs such as “Dead” by Cardi B (2025) and “SPAGHETTII” by Beyoncé (2024).
 
-I was able to figure this out thanks to [wInd3x](https://github.com/freemyipod/wInd3x), a bootrom exploit for several iPod models, which allowed me to dump and decrypt the firmware from my sixth-generation iPod nano. Combined with AI tools and Ghidra, I was able to work out exactly how the iPod used the values in the database, which in turn allowed me to figure out how the data itself was stored.
+I was able to figure out how the on-device Genius functionality works thanks to [wInd3x](https://github.com/freemyipod/wInd3x), a bootrom exploit for several iPod models, which allowed me to dump and decrypt the firmware from my sixth-generation iPod nano. Combined with AI tools and Ghidra, I was able to work out exactly how the iPod used the values in the database, which in turn allowed me to figure out how the binary data itself was structured.
 
-At a high level, the Genius algorithm on iPod works by storing a sorted list of similar songs, and then selecting from that list using a collection of constraints and filters designed to make the selection seem less deterministic. The filters include genre constraints (such as preventing similar Broadway songs from showing up in playlists generated from non-Broadway music), avoiding selecting songs that have been recently skipped multiple times, not selecting music from the same artist too much, and also just some basic random jitter. With this actually quite simple system, Genius on iPod was able to generate playlists that felt fresh no matter how many times you generated them from the same song.
+At a high level, the Genius algorithm on iPod works by storing a sorted list of similar songs (well technically Genius IDs which aren’t necessarily a single song, but I digress), and then selecting from that list using a collection of constraints and filters designed to make the selection seem less deterministic. The filters include genre constraints (such as preventing similar Broadway songs from showing up in playlists generated from non-Broadway music), avoiding selecting songs that have been recently skipped multiple times, not selecting music from the same artist too much, and also just some basic random jitter. With this actually quite simple system, Genius was able to generate playlists that felt fresh no matter how many times you generated them from the same song.
 
-The two biggest pieces of the Genius data on iPod were the sorted list of similar songs and the genre pairings. Exactly _how_ these values were calculated specifically will likely be lost to time, but the great thing about how Genius works on iPod is that we don’t need to recreate the _exact_ values, we simply need to recreate _valid_ ones. I was able to do this by using an open model called [“Music Audio Efficient Spectrogram Transformer”](https://essentia.upf.edu/models.html#maest), or MAEST for short. This model was trained to predict music style labels using a music dataset annotated with Discogs metadata, and outputs embeddings that we can then compare for similarity using cosine distance. This allowed me to, for an entire music library on an iPod, generate a sorted list of other songs by similarity. MAEST also helped in genre classification, meaning my songs didn’t need actual genre labels from iTunes. For the genre pairings, they’re stored as a list of compatible genres, so for each of the 519 Discogs genres I made a list of compatible genres (to the best of my ability that is, because I honestly have no idea if Funeral Doom Metal and Surf are actually compatible genres).
+The two biggest pieces of the Genius data on iPod were the sorted list of similar songs and the genre pairings. Exactly _how_ these values were calculated in the iTunes Cloud will likely be lost to time, but the great thing about how Genius works on iPod is that we don’t need to recreate the _exact_ values, we simply need to recreate _valid_ ones. I was able to do this by using an open model called [“Music Audio Efficient Spectrogram Transformer”](https://essentia.upf.edu/models.html#maest), or MAEST for short. This model was trained to predict music style labels using a music dataset annotated with Discogs metadata, and outputs embeddings that we can then compare for similarity using cosine distance. This allowed me to, for an entire music library on an iPod, generate a sorted list of other songs by similarity. MAEST also helped in genre classification, meaning my songs didn’t need actual genre labels from iTunes. For the genre pairings, they’re stored as a list of compatible genres, so for each of the 519 Discogs genres I made a list of compatible genres (to the best of my ability that is, because I honestly have no idea if Funeral Doom Metal and Surf are actually compatible genres).
 
 I’d originally planned to release the app I built, called Lithium (after the three electrons in a lithium atom, which the Genius logo resembles), but it’s not quite where I want it to be just yet. So, instead, I’m releasing my documentation on the Genius data storage format in the hopes other people will build Genius support into the dozens of new iPod tools that are being built to support these wonderful little devices.
 
@@ -71,14 +71,14 @@ The `data` column of all three tables stores little-endian integers without padd
 #### `genius_metadata.data`
 This field contains four `u64` keys representing four dimensions for the associated `genius_id`.
 
-| Dimension | Offset | Group |
-| --- | --- | --- |
-| 0 | `0x00` | Genre or style |
-| 1 | `0x08` | Artist |
-| 2 | `0x10` | Album or release |
-| 3 | `0x18` | Composition or song |
+```
+u64 genre_or_style       # Dimension 0
+u64 artist               # Dimension 1
+u64 album_or_release     # Dimension 2
+u64 composition_or_song  # Dimension 3
+```
 
-The first dimension is used alongside the genre compatibility data (so not the track’s actual genre from iTunes). The fourth dimension is interesting in that it allows you to treat different Genius IDs as essentially the same song, which is probably useful for things like covers. 
+The first dimension is used alongside the genre compatibility data (so not the track’s actual genre from iTunes). The fourth dimension is interesting in that it allows you to treat different Genius IDs as essentially the same song, which is probably useful for things like covers where their similarity might be high on account of them being the same song.
 
 #### `genius_similarities.data`
 This field contains the sorted list of similar Genius IDs, from most to least similar. How this is generated is entirely up to you. Also, if track A lists track B as a similar song, there’s no requirement that track B also list track A as a similar song. Oddly enough this can contain Genius IDs that _aren’t_ present on the device.
@@ -102,7 +102,7 @@ For a compressed payload, set the `compression_flag` to `1` and `stored_length` 
 
 #### `genius_config.data`
 
-In all the databases I’ve come across written by iTunes, this table has only ever contained a single row. It has `id = 1`, `default_num_results = 25`, and `min_num_results = 10`. When building playlists, Genius will try to generate a playlist with `default_num_results` and will fail if it’s unable to make a playlist with at least `min_num_results`.
+In all the databases I’ve come across written by iTunes, this table has only ever contained a single row. It has `id = 1`, `version = 2`, `default_num_results = 25`, and `min_num_results = 10`. When building playlists, Genius will try to generate a playlist with `default_num_results` and will fail if it’s unable to make a playlist with at least `min_num_results`. The `data` payload has the following structure:
 
 ```
 u32 constraint_count = 7
@@ -148,13 +148,20 @@ This is the large genre compatibility mapping data. When considering a candidate
 
 This constraint controls the minimum distance between tracks with the same value in the selected dimension.
 
+```
+u32 dimension
+u32 floor
+u32 base
+u32 spread
+```
+
 | Default rule | `dimension` | `floor` | `base` | `spread` | Initial gap |
 | --- | --- | --- | --- | --- | --- |
 | Artist | 1 | 2 | 6 | 6 | 7–12 |
 | Album | 2 | 2 | 10 | 6 | 11–16 |
 | Composition | 3 | 3 | 10 | 6 | 11–16 |
 
-Initially, the gap constraint starts at `base` plus a random integer from 1 through `spread` inclusive. When the constraint is relaxed due to exhausting the list of similar tracks, the gap is reduced by 1 until it reaches `floor`. A gap of `6` means five tracks between.
+Initially, the gap constraint starts at `base` plus a random integer from 1 through `spread` inclusive. When the constraint is relaxed due to exhausting the list of similar tracks, the gap is reduced by 1 until it reaches `floor`. A gap of `6` means five tracks between using the same artist/album/composition.
 
 ###### Type 4 - Skip history
 
@@ -180,7 +187,7 @@ u32 initial_percent = 70
 u32 relaxed_percent = 100
 ```
 
-When evaluating this constraint, Genius will generate a random integer from 1 through 100. If the number is greater than the active percentage, the track is rejected. This means that on the initial pass each track has a 30% chance of being rejected.
+When evaluating this constraint, Genius will generate a random integer from 1 through 100. If the number is greater than the current percentage, the track is rejected. This means that on the initial pass each track has a 30% chance of being rejected. When relaxed, the current percentage is imediately set to 100%, meaning there’s no random exclusion and every track has a 0% chance of being rejected.
 
 ###### Type 1 - Genius ID reuse
 
