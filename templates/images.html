@@ -1,12 +1,11 @@
-{% component lazy_image(path, alt, caption="", class="") %}
+{% component lazy_image(path, alt, caption="", class="m-0") %}
 {% set largeImage = resize_image(path=path, width=1600, op='fit_width') %}
 {% set smallImage = resize_image(path=path, width=800, op='fit_width') %}
 {% if caption %}<figure>{% endif %}
-<a href="/{{ path | escape_html }}">
+<a href="/{{ path | escape_html }}" class="block cursor-zoom-in">
     <img
         alt="{{ alt | escape_html }}"
-        {% if class %}class="{{ class | escape_html }}"
-        {% elif caption %}class="m-0"{% endif %}
+        class="{{ class | escape_html }}"
         loading="lazy"
         width="{{ largeImage.width }}"
         height="{{ largeImage.height }}"
@@ -25,7 +24,7 @@
 
 {% component two_up(src, alt, base_path) %}
 {% set meta = get_image_metadata(path=base_path ~ src) %}
-<div class="grid grid-cols-1 items-start gap-6 sm:grid-cols-2">
+<div class="my-7 grid grid-cols-1 items-start gap-6 sm:grid-cols-2">
 <img
     class="my-0 block h-auto w-full"
     src="{{ src }}"

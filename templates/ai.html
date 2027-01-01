@@ -1,12 +1,9 @@
 {% extends "base.html" %}
 
 {% block main %}
-  {% include "back_button.html" %}
-  <article>
-    <div class="flex flex-col gap-y-1 my-12">
-      <h1 class="dark:text-white font-semibold leading-snug">{{ page.title }}</h1>
-      <p>Last updated: {{ page.date | date(format="%B %-d, %Y") }}</p>
-    </div>
-    <main class="prose max-w-none dark:prose-invert prose-a:text-tomato-600 dark:prose-a:text-tomato-300 prose-pre:shadow-lg prose-video:shadow-lg prose-img:rounded-md prose-img:shadow-lg prose-video:rounded-md prose-headings:text-base">{{ page.content | safe }}</main>
+  <article class="max-w-prose">
+    <h1 class="font-bold leading-snug tracking-tight text-zinc-800 dark:text-zinc-50">{{ page.title }}</h1>
+    <p class="mt-1 text-zinc-500 dark:text-zinc-400">Last updated: <time class="tabular-nums" datetime="{{ page.date | date(format="%F") }}">{{ page.date | date(format="%B %-d, %Y") }}</time></p>
+    {{ <prose content={page.content} /> }}
   </article>
 {% endblock %}

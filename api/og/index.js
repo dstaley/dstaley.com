@@ -100,6 +100,7 @@ export async function GET(request) {
     }
 
     const font = await loadGoogleFont("Lilita One");
+    const backgroundColor = 'tomato';
 
     return new ImageResponse(
       h("div", {
@@ -109,7 +110,7 @@ export async function GET(request) {
           display: "flex",
           alignItems: "center",
           fontSize: 72,
-          background: "#493cc0",
+          backgroundColor,
           color: "white",
           fontFamily: font.name,
         },
@@ -124,7 +125,7 @@ export async function GET(request) {
               right: 0,
               bottom: 0,
               left: 0,
-              backgroundColor: "#493cc0",
+              backgroundColor,
               opacity: 0.75
             }
           }),

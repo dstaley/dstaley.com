@@ -3,13 +3,10 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        tomato: {
-          300: "tomato",
-          600: "#e62200",
-        },
-        shark: {
-          950: "#282c34",
-        },
+        accent: "tomato",
+      },
+      screens: {
+        short: { raw: "(max-height: 32rem)" },
       },
     },
   },

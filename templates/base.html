@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" class="font-sans text-lg">
+<html lang="en" class="px-5 lg:px-0">
   <head>
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="color-scheme" content="light dark">
     {%- if page and page.title -%}
       <title>{{ page.title }} - {{ config.title }}</title>
     {%- elif section and section.title -%}
@@ -11,7 +12,7 @@
     {%- else -%}
       <title>{{ config.title }}</title>
     {%- endif -%}
-    <meta name="theme-color" content="tomato">
+    <link rel="me" href="https://mastodon.social/@dstaley">
     {%- if page and "movies/_index.md" in page.ancestors -%}
       {%- set movie_date = page.date | date(format="%B %-d, %Y") -%}
       {%- set description = page.title ~ " at " ~ page.extra.theater ~ " — " ~ movie_date -%}
@@ -38,8 +39,8 @@
       {%- endif -%}
       {%- if current_path == "/" -%}
         <meta property="og:type" content="website">
-        <meta property="og:image" content="{{ resize_image(path='img/avi.jpg', width=300, height=300) | get(key='url') | safe }}">
-        <meta name="twitter:image" content="{{ resize_image(path='img/avi.jpg', width=300, height=300) | get(key='url') | safe }}">
+        {%- set image_url = get_url(path="img/homepage.png") -%}
+        {%- set twitter_image_url = get_url(path="img/homepage-x.png") -%}
       {%- else -%}
         {%- if page -%}
           {%- set image_path = page.relative_path -%}
@@ -48,11 +49,13 @@
           {%- set image_path = section.relative_path -%}
           <meta property="og:type" content="website">
         {%- endif -%}
-        <meta property="og:image" content="{{ config.base_url }}/api/og?slug={{ image_path }}">
-        <meta name="twitter:image" content="{{ config.base_url }}/api/og?slug={{ image_path }}">
-        <meta property="og:image:width" content="1200">
-        <meta property="og:image:height" content="630">
+        {%- set image_url = config.base_url ~ "/api/og?slug=" ~ image_path -%}
+        {%- set twitter_image_url = image_url -%}
       {%- endif -%}
+      <meta property="og:image" content="{{ image_url | safe }}">
+      <meta name="twitter:image" content="{{ twitter_image_url | safe }}">
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="630">
       {%- if page and page.permalink -%}
         <meta property="og:url" content="{{ page.permalink | safe }}">
         <meta name="twitter:url" content="{{ page.permalink | safe }}">
@@ -62,11 +65,7 @@
       {%- endif -%}
       <meta property="og:description" content="{{ description }}">
       <meta name="twitter:description" content="{{ description }}">
-      {%- if current_path == "/" -%}
-        <meta name="twitter:card" content="summary">
-      {%- else -%}
-        <meta name="twitter:card" content="summary_large_image">
-      {%- endif -%}
+      <meta name="twitter:card" content="summary_large_image">
       <meta name="twitter:site" content="@dstaley">
       <meta name="twitter:creator" content="@dstaley">
       <meta name="fediverse:creator" content="@dstaley@mastodon.social" />
@@ -85,18 +84,17 @@
       <style>{{ load_data(path="static/index.css") | trim | safe }}</style>
     {%- endif -%}
   </head>
-  <body class="text-gray-700 dark:bg-shark-950 dark:text-gray-300">
-    <div class="{% block content_width %}max-w-[70ch]{% endblock content_width %} mx-auto p-4 min-h-screen flex flex-col">
+  <body id="top" class="
+    text-pretty [overflow-wrap:anywhere]
+    mx-auto flex min-h-dvh max-w-2xl flex-col bg-white dark:bg-zinc-800 text-lg text-zinc-600 dark:text-zinc-300
+    py-8 sm:py-12 md:pt-16 lg:pt-20 xl:pt-24
+    lg:grid lg:w-11/12 lg:max-w-5xl lg:items-start
+    lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-x-20 xl:gap-x-24 2xl:gap-x-28
+  ">
+    {% include "header.html" %}
+    <main class="min-w-0">
       {% block main %}{% endblock %}
-      <footer class="mt-auto pt-8 text-center">
-        <div class="flex justify-center gap-x-4 font-semibold text-tomato-600 dark:text-tomato-300">
-          <a href="/">/home</a>
-          <a href="/links">/links</a>
-          <a href="/movies">/movies</a>
-          <a href="/ai">/ai</a>
-        </div>
-        <p class="text-gray-500 dark:text-gray-400">&copy; 2026 Dylan Staley</p>
-      </footer>
-    </div>
+    </main>
+    {% include "footer.html" %}
   </body>
 </html>

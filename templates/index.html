@@ -1,41 +1,7 @@
 {% extends "base.html" %}
 
-{%- block main -%}
-  <header class="mb-4">
-    <h1 class="flex items-center mb-2 font-bold dark:text-white">
-      <img
-        class="shadow-md rounded-full mr-4 size-[35px] sm:size-[50px]"
-        alt="A photo of Dylan Staley"
-        src="{{ resize_image(path='img/avi.jpg', width=75, height=75) | get(key='url') | regex_replace(pattern="https?:\/\/", rep="//") | safe }}"
-        srcset="
-          {{ resize_image(path='img/avi.jpg', width=75, height=75) | get(key='url') | regex_replace(pattern="https?:\/\/", rep="//") | safe }},
-          {{ resize_image(path='img/avi.jpg', width=300, height=300) | get(key='url') | regex_replace(pattern="https?:\/\/", rep="//") | safe }} 2x
-        "
-        width="75"
-        height="75"
-      />Dylan Staley
-    </h1>
-    <p class="flex gap-x-4 font-semibold text-tomato-600 dark:text-tomato-300">
-      <a rel="me" href="https://mastodon.social/@dstaley">mastodon</a>
-      <a href="https://github.com/dstaley">github</a>
-      <a href="https://www.linkedin.com/in/dstaley/">linkedin</a>
-      <a href="/links">more...</a>
-    </p>
-  </header>
-
-  <div class="prose max-w-none dark:prose-invert prose-a:text-tomato-600 dark:prose-a:text-tomato-300">{{ section.content | safe -}}</div>
-
-  <div class="flex flex-col gap-y-8 mt-10">
-    {%- set posts_section = get_section(path ="posts/_index.md") -%}
-    {%- set posts = posts_section.pages -%}
-    {%- for post in posts -%}
-      {{ <entry.heading
-        title={post.title}
-        description={post.description or ""}
-        date={post.date | date(format="%B %-d, %Y")}
-        slug={post.slug}
-        url={post.path}
-      /> }}
-    {%- endfor -%}
-  </div>
+{% block main %}
+  <h1 class="sr-only">Posts</h1>
+  {% set posts = get_section(path="posts/_index.md") %}
+  {{ <entry.archive pages={posts.pages} /> }}
 {% endblock %}

@@ -1,0 +1,15 @@
+<header class="mb-6 flex flex-wrap items-center justify-between gap-x-4
+               lg:sticky lg:top-20 xl:top-24 lg:mb-0 lg:flex-col lg:items-start lg:[view-transition-name:site-header] short:static">
+  <div class="flex items-center gap-3.5 font-bold tracking-tight text-zinc-800 dark:text-zinc-50 lg:-mt-3.5">
+    <img class="size-12 rounded-full lg:size-14" width="56" height="56" alt="Headshot of Dylan in a navy shirt against a tomato-colored background." src="/img/avatar.jpg">
+    {{ config.title }}
+  </div>
+  <nav aria-label="Site" class="flex flex-wrap *:flex *:min-h-11 *:items-center lg:*:min-h-0 gap-4 lg:order-last lg:mt-6 lg:grid lg:w-full lg:grid-cols-[5rem_1fr] lg:justify-items-start lg:gap-x-7">
+    {{ <nav.link current={current_path} path="/" label="home" /> }}
+    {{ <nav.link current={current_path} path="/links" label="links" /> }}
+  </nav>
+  {% set home = get_section(path="_index.md", metadata_only=true) %}
+  <div class="mt-3 basis-full space-y-3 lg:mt-5 lg:basis-auto lg:space-y-5{% if current_path != '/' %} hidden lg:block{% endif %}">
+    {{ home.content | safe }}
+  </div>
+</header>
