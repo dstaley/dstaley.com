@@ -1472,10 +1472,6 @@ a[href]:hover {
   margin-bottom: calc(0.75rem * var(--tw-space-y-reverse));
 }
 
-.text-balance {
-  text-wrap: balance;
-}
-
 .text-pretty {
   text-wrap: pretty;
 }
