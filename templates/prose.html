@@ -1,0 +1,15 @@
+{% component prose(content) %}
+  <div class="
+    prose prose-zinc dark:prose-invert mt-8 text-lg leading-relaxed text-inherit
+    prose-headings:scroll-mt-6 prose-headings:text-lg prose-headings:font-bold prose-headings:leading-snug prose-headings:tracking-tight
+    prose-a:font-normal prose-strong:font-bold
+    prose-code:text-[1em] prose-code:[font-weight:inherit] prose-code:before:content-none prose-code:after:content-none
+    [&_:not(pre)>code]:rounded [&_:not(pre)>code]:px-1
+    [&_:not(pre)>code]:bg-zinc-800/10 dark:[&_:not(pre)>code]:bg-zinc-50/10
+    prose-pre:text-lg prose-pre:tabular-nums prose-pre:[tab-size:4]
+    prose-img:mx-auto prose-img:rounded-lg prose-video:rounded-lg [&_.grid>img]:my-0
+    prose-table:block prose-table:overflow-x-auto prose-table:text-lg
+  ">
+    {{ content | safe }}
+  </div>
+{% endcomponent prose %}

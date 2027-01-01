@@ -1,0 +1,7 @@
+<footer class="col-start-2 mt-auto flex flex-wrap justify-between gap-3 pt-10 text-zinc-500 dark:text-zinc-400 lg:gap-4 lg:pt-16">
+  <p>&copy; {{ now() | date(format="%Y") }} {{ config.title }}</p>
+  <nav aria-label="Footer" class="flex flex-wrap *:flex *:min-h-11 *:items-center lg:*:min-h-0 order-first basis-full gap-x-4 lg:order-none lg:basis-auto lg:gap-y-1.5">
+    {{ <nav.link current={current_path} path="/movies" label="movies" /> }}
+    {{ <nav.link current={current_path} path="/ai" label="ai statement" /> }}
+  </nav>
+</footer>

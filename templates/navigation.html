@@ -1,0 +1,7 @@
+{% component nav.link(path, label, current) %}
+  {% if current | trim_end(pat="/") == path | trim_end(pat="/") %}
+    <span aria-current="page" class="text-zinc-800 dark:text-zinc-50">{{ label }}</span>
+  {% else %}
+    <a href="{{ path | safe }}">{{ label }}</a>
+  {% endif %}
+{% endcomponent nav.link %}
